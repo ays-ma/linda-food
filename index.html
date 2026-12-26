@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Linda Food · Snack à Skhirat — Pizza, Tacos, Chawarma · Livraison</title>
+<meta name="description" content="Linda Food, snack à Skhirat (Hay Massira) : pizza, tacos, chawarma, twister, burgers. Commandez en ligne et recevez votre commande sur WhatsApp. Livraison rapide.">
+<meta property="og:title" content="Linda Food · Snack à Skhirat">
+<meta property="og:description" content="Pizza, Tacos, Chawarma · Commande directe sur WhatsApp · Livraison">
+<meta property="og:image" content="img/tacos.jpg">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Cairo:wght@600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--y:#ffc21a;--y2:#ffb000;--r:#e3261c;--bg:#0b0b0b;--c:#151515;--l:#262626;--g:#25D366}
+html{scroll-behavior:smooth}body{font-family:Poppins,sans-serif;background:var(--bg);color:#fff;padding-bottom:90px}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+.wrap{max-width:1100px;margin:0 auto}
+/* header */
+.hd{position:fixed;top:0;left:0;right:0;z-index:50;transition:.3s;padding:12px 16px}
+.hd.s{background:rgba(11,11,11,.92);backdrop-filter:blur(10px);box-shadow:0 4px 20px rgba(0,0,0,.4)}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between}
+.lg{display:flex;align-items:center;gap:10px}.lg img{width:46px;height:46px;border-radius:50%;border:2px solid var(--y)}
+.lg b{font-weight:900;font-size:18px;letter-spacing:.5px;display:block;line-height:1}.lg small{font-size:10px;letter-spacing:3px;color:var(--y);font-weight:700}
+.nav{display:none;gap:22px;font-weight:600;font-size:14px}.nav a:hover{color:var(--y)}
+.call{background:var(--r);font-weight:800;font-size:13px;padding:9px 14px;border-radius:99px;display:flex;gap:6px;align-items:center}
+/* hero */
+.hero{min-height:92vh;position:relative;display:flex;align-items:flex-end;background:linear-gradient(180deg,rgba(0,0,0,.7) 0%,rgba(0,0,0,.05) 30%,rgba(0,0,0,.45) 58%,var(--bg) 97%),url(img/tacos.jpg) center 25%/cover}
+.hero .in{padding:0 20px 30px;width:100%;max-width:1100px;margin:0 auto}
+.chip{display:inline-flex;gap:6px;background:var(--y);color:#111;font-weight:800;font-size:12px;padding:7px 13px;border-radius:99px}
+.hero h1{font-weight:900;font-size:clamp(42px,9vw,78px);line-height:.98;margin-top:12px;letter-spacing:-1px}.hero h1 span{color:var(--y)}
+.hero p{font-size:15px;color:#ddd;margin-top:10px;max-width:520px}
+.cta{display:flex;gap:10px;margin-top:18px;max-width:520px}
+.btn{flex:1;text-align:center;font-weight:800;font-size:15px;padding:15px 10px;border-radius:14px;cursor:pointer;border:0;font-family:inherit;transition:transform .15s}
+.btn:active{transform:scale(.97)}.bg{background:var(--g);color:#fff}.by{background:var(--y);color:#111}.br{background:var(--r);color:#fff}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:18px 16px 0}
+.info div{background:var(--c);border:1px solid var(--l);border-radius:14px;padding:12px 6px;text-align:center;font-weight:700;font-size:12px}.info b{display:block;font-size:20px;margin-bottom:4px}
+.open{color:var(--g)}.closed{color:#ff6b6b}
+section{padding:0 16px}
+h2{font-weight:900;font-size:27px;padding:34px 0 14px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}h2 small{font-size:12px;color:var(--y);font-weight:700}
+/* promos */
+.promos{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}.promos::-webkit-scrollbar{display:none}
+.pc{flex:none;width:80%;max-width:340px;scroll-snap-align:start;background:var(--c);border:2px solid var(--y);border-radius:20px;overflow:hidden;cursor:pointer}
+.pc img{width:100%;aspect-ratio:1/1;object-fit:cover}.pc .bd{padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pc b{font-size:15px;display:block}.pc span{font-size:12px;color:#aaa}.pc .p{font-weight:900;font-size:24px;color:var(--y);white-space:nowrap}
+.addp{margin:0 14px 14px;display:block;width:calc(100% - 28px)}
+/* menu */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none;position:sticky;top:70px;z-index:20;background:var(--bg);padding-top:8px}.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;font-weight:700;font-size:13px;padding:9px 16px;border-radius:99px;background:var(--c);border:1px solid var(--l);cursor:pointer;color:#fff;font-family:inherit}
+.tab.on{background:var(--y);color:#111;border-color:var(--y)}
+.grid{display:grid;gap:10px}
+.it{background:var(--c);border:1px solid var(--l);border-radius:18px;display:flex;align-items:center;gap:12px;padding:10px}
+.it img{width:76px;height:76px;border-radius:14px;object-fit:cover;flex:none;cursor:zoom-in}
+.it .tx{flex:1;min-width:0}.it b{font-size:15px;display:block}.it span{display:block;font-size:12px;color:#9a9a9a;margin-top:2px}
+.it .pr{font-weight:900;color:var(--y);font-size:16px;margin-top:4px}.it .pr small{font-size:11px;color:#aaa;font-weight:600}
+.qty{display:flex;align-items:center;gap:8px;flex:none}
+.qb{width:34px;height:34px;border-radius:50%;border:0;font-size:20px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit}
+.qb.plus{background:var(--r);color:#fff}.qb.min{background:#2a2a2a;color:#fff}.qn{min-width:16px;text-align:center;font-weight:800}
+.hide{display:none!important}
+.full{position:relative;border-radius:20px;overflow:hidden;border:1px solid #333;cursor:zoom-in;margin-top:14px}.full img{width:100%}
+.full em{position:absolute;right:12px;bottom:12px;background:var(--y);color:#111;font-style:normal;font-weight:800;font-size:13px;padding:8px 14px;border-radius:99px}
+/* gallery */
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gal img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:16px;cursor:zoom-in}
+/* how */
+.how{display:grid;gap:10px}.st{display:flex;gap:14px;align-items:center;background:var(--c);border:1px solid var(--l);border-radius:16px;padding:14px}
+.st b{width:38px;height:38px;border-radius:50%;background:var(--y);color:#111;display:flex;align-items:center;justify-content:center;font-weight:900;flex:none}.st p{font-size:14px}
+/* contact */
+.loc{background:var(--c);border:1px solid var(--l);border-radius:20px;padding:16px}
+.loc b{font-size:17px}.loc p{font-size:14px;color:#bbb;margin-top:6px;line-height:1.7}
+.map{margin-top:12px;border-radius:14px;overflow:hidden;height:200px;border:1px solid #333}.map iframe{width:100%;height:100%;border:0;filter:grayscale(.2)}
+.soc{display:flex;gap:8px;margin-top:12px}.soc a{flex:1;text-align:center;font-weight:700;font-size:13px;padding:12px 6px;border-radius:12px;background:#222;border:1px solid #333}
+.ft{text-align:center;padding:30px 16px 20px;font-size:12px;color:#777}.ft img{width:76px;border-radius:50%;margin:0 auto 10px;border:2px solid var(--y)}
+.ft a{color:var(--y)}
+/* cart bar */
+.bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:var(--y);color:#111;border-radius:18px;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.5);transform:translateY(130%);transition:.3s;cursor:pointer;max-width:600px;margin:0 auto}
+.bar.on{transform:none}.bar .n{background:#111;color:var(--y);border-radius:99px;padding:3px 10px;font-size:13px;margin-right:8px}
+.wa-float{position:fixed;right:16px;bottom:16px;z-index:55;width:58px;height:58px;border-radius:50%;background:var(--g);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.5);transition:.3s}
+.wa-float.up{bottom:90px}
+.wa-float svg{width:30px;height:30px;fill:#fff}
+/* sheet */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:80;opacity:0;pointer-events:none;transition:.25s}.ov.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:90;background:#fff;color:#111;border-radius:24px 24px 0 0;padding:18px 18px 24px;max-height:88vh;overflow:auto;transform:translateY(105%);transition:.3s;max-width:620px;margin:0 auto}
+.sheet.on{transform:none}.sheet h3{font-weight:900;font-size:22px;display:flex;justify-content:space-between;align-items:center}
+.x{background:#eee;border:0;width:34px;height:34px;border-radius:50%;font-size:18px;cursor:pointer}
+.ci{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed #ddd;font-size:14px;font-weight:600;gap:8px}
+.ci .qb{width:28px;height:28px;font-size:16px}.ci .qb.min{background:#eee;color:#111}
+.tot{display:flex;justify-content:space-between;font-weight:900;font-size:19px;padding:14px 0 6px}
+.note{font-size:12px;color:#888}
+label{display:block;font-size:13px;font-weight:700;margin-top:12px}
+input,textarea,select{width:100%;margin-top:6px;border:1px solid #e3e3e3;border-radius:12px;padding:12px;font-size:15px;font-family:inherit;background:#fafafa}
+.seg{display:flex;gap:8px;margin-top:6px}.seg button{flex:1;padding:11px;border-radius:12px;border:1px solid #e3e3e3;background:#fafafa;font-weight:700;font-family:inherit;cursor:pointer;font-size:14px}.seg button.on{background:#111;color:var(--y);border-color:#111}
+.sheet .btn{display:block;width:100%;margin-top:16px}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.95);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:.2s}.lb.on{opacity:1;pointer-events:auto}
+.lb img{max-width:96vw;max-height:86vh;border-radius:12px;touch-action:pinch-zoom}
+.lb .x{position:absolute;top:16px;right:16px;background:#222;color:#fff}
+.lb .nv{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.12);color:#fff;border:0;width:44px;height:44px;border-radius:50%;font-size:22px;cursor:pointer}
+.lb .pv{left:10px}.lb .nx{right:10px}
+.toast{position:fixed;left:50%;top:84px;transform:translate(-50%,-20px);background:#111;color:#fff;border:1px solid var(--y);padding:10px 16px;border-radius:99px;font-size:13px;font-weight:700;z-index:120;opacity:0;transition:.25s;pointer-events:none}.toast.on{opacity:1;transform:translate(-50%,0)}
+.ar{font-family:Cairo,sans-serif}
+@media(min-width:800px){
+.nav{display:flex}.info{max-width:1100px;margin:0 auto}section{max-width:1100px;margin:0 auto}
+.grid{grid-template-columns:1fr 1fr}.gal{grid-template-columns:repeat(4,1fr)}.how{grid-template-columns:repeat(3,1fr)}
+.pc{width:340px}.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+}
+</style>
+</head>
+<body>
+
+<header class="hd" id="hd"><div class="wrap">
+ <a href="#top" class="lg"><img src="img/logo.jpg" alt="Logo Linda Food"><div><b>LINDA FOOD</b><small>SNACK</small></div></a>
+ <nav class="nav"><a href="#promos">Promos</a><a href="#menu">Menu</a><a href="#galerie">Galerie</a><a href="#contact">Contact</a></nav>
+ <a class="call" href="tel:+212603359000">📞 Appeler</a>
+</div></header>
+
+<div class="hero" id="top"><div class="in">
+ <span class="chip">🛵 Livraison rapide · 12h/24h</span>
+ <h1>Ahsan <span>Pizza</span>,<br>Tacos & Chawarma</h1>
+ <p>Ingrédients choisis avec soin. Commandez en 2 clics, votre commande arrive directement chez nous sur WhatsApp. <span class="ar">مرحبا بالجميع ❤️</span></p>
+ <div class="cta"><a class="btn bg" href="#menu">🛒 Commander</a><a class="btn by" href="#menu">Voir le menu</a></div>
+</div></div>
+
+<div class="info">
+ <div><b>🛵</b>Livraison rapide</div>
+ <div><b>⏰</b><span id="hstat">Ouvert 12h/24h</span></div>
+ <div><b>📍</b>Skhirat</div>
+</div>
+
+<section id="promos">
+ <h2>Promos 🔥<small>Les plus demandées</small></h2>
+ <div class="promos">
+  <div class="pc"><img src="img/promo87.jpg" alt="Menu Promo Gourmande" data-zoom><div class="bd"><div><b>Promo Gourmande</b><span>Bowl Chicken Crispy + Twister Chicken + Tacos Crunch Royal mixte + Frites</span></div><div class="p">87 DH</div></div><button class="btn br addp" data-add="promo87">+ Ajouter</button></div>
+  <div class="pc"><img src="img/promo90.jpg" alt="Offre week-end" data-zoom><div class="bd"><div><b>Offre Week-end</b><span>Samedi & dimanche : Twister + Bowl crispy + Box poulet + Frites</span></div><div class="p">90 DH</div></div><button class="btn br addp" data-add="promo90">+ Ajouter</button></div>
+ </div>
+</section>
+
+<section id="menu">
+ <h2>Notre menu<small>Prix en DH</small></h2>
+ <div class="tabs" id="tabs">
+  <button class="tab on" data-c="all">Tout</button>
+  <button class="tab" data-c="chawarma">Chawarma</button>
+  <button class="tab" data-c="twister">Linda Twister</button>
+  <button class="tab" data-c="tacos">Tacos</button>
+  <button class="tab" data-c="pizza">Pizza</button>
+  <button class="tab" data-c="burger">Burgers</button>
+ </div>
+ <div class="grid" id="list"></div>
+ <div class="full" data-zoomsrc="img/menu_full.png"><img src="img/menu.jpg" alt="Menu complet Linda Food"><em>🔍 Voir le menu complet</em></div>
+ <p class="note" style="margin-top:8px;color:#888">Toutes les catégories (pizza, tacos, burgers, panini, sandwichs, plats, salades, boissons…) sont sur le menu complet. Précisez taille et viande dans votre commande.</p>
+</section>
+
+<section id="galerie">
+ <h2>Chez Linda Food<small>Good Food, Good Mood</small></h2>
+ <div class="gal">
+  <img src="img/bowl.jpg" alt="Bowl crispy" data-zoom>
+  <img src="img/salle.jpg" alt="Notre salle" data-zoom>
+  <img src="img/shawarma.jpg" alt="Chawarma" data-zoom>
+  <img src="img/tacos2.jpg" alt="Tacos" data-zoom>
+ </div>
+</section>
+
+<section>
+ <h2>Comment commander ?</h2>
+ <div class="how">
+  <div class="st"><b>1</b><p>Ajoutez vos plats au panier avec le bouton <b style="display:inline;background:none;color:var(--y);width:auto;height:auto">+</b></p></div>
+  <div class="st"><b>2</b><p>Choisissez livraison ou à emporter, et votre adresse</p></div>
+  <div class="st"><b>3</b><p>Envoyez : la commande arrive chez nous sur WhatsApp ✅</p></div>
+ </div>
+</section>
+
+<section id="contact">
+ <h2>Nous trouver</h2>
+ <div class="loc">
+  <b>📍 Skhirat · Hay Massira (Carbon)</b>
+  <p>📞 <a href="tel:+212603359000">06 03 35 90 00</a><br>⏰ Tous les jours · 12h/24h<br>🛵 Livraison jusqu'à votre porte</p>
+  <div class="map"><iframe loading="lazy" src="https://www.google.com/maps?q=Hay+Massira+Skhirat+Maroc&output=embed" title="Carte Linda Food"></iframe></div>
+  <div class="soc">
+   <a href="https://www.instagram.com/linda_food_/" target="_blank" rel="noopener">📸 Instagram</a>
+   <a href="https://wa.me/212603359000" target="_blank" rel="noopener">💬 WhatsApp</a>
+   <a href="https://www.google.com/maps/search/?api=1&query=Hay+Massira+Skhirat" target="_blank" rel="noopener">🧭 Itinéraire</a>
+  </div>
+ </div>
+</section>
+
+<footer class="ft"><img src="img/logo.jpg" alt="Linda Food">Linda Food · Snack & Restauration · Skhirat<br>© 2026 · Site réalisé par <a href="https://wa.me/212717712369?text=Salam%20AYS%2C%20bghit%20site%20b7al%20Linda%20Food" target="_blank" rel="noopener">AYS · Digital Services</a></footer>
+
+<a class="wa-float" id="waf" href="https://wa.me/212603359000" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.2-.6-.4zM12 2a10 10 0 0 0-8.6 15l-1.4 5 5.2-1.4A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg></a>
+
+<div class="bar" id="bar"><span><span class="n" id="bn">0</span>Voir ma commande</span><span id="bt">0 DH</span></div>
+
+<div class="ov" id="ov"></div>
+<div class="sheet" id="sheet">
+ <h3>🛒 Ma commande <button class="x" id="cx">✕</button></h3>
+ <div id="cl"></div>
+ <div class="tot"><span>Total</span><span id="ct">0 DH</span></div>
+ <p class="note" id="cnote"></p>
+ <label>Mode</label>
+ <div class="seg" id="mode"><button class="on" data-m="Livraison">🛵 Livraison</button><button data-m="À emporter">🥡 À emporter</button></div>
+ <label>Votre prénom</label><input id="fn" placeholder="Ex. Yassine" autocomplete="given-name">
+ <label id="adl">Adresse de livraison</label><input id="fa" placeholder="Quartier, rue, repère…" autocomplete="street-address">
+ <label>Remarque</label><textarea id="fr" rows="2" placeholder="Sans oignon, sauce algérienne, taille de la pizza…"></textarea>
+ <button class="btn bg" id="send">Envoyer la commande sur WhatsApp</button>
+ <p class="note" style="text-align:center;margin-top:10px">Vous serez redirigé vers WhatsApp avec votre commande déjà écrite.</p>
+</div>
+
+<div class="lb" id="lb"><button class="x" id="lx">✕</button><button class="nv pv" id="lp">‹</button><img id="li" alt=""><button class="nv nx" id="ln">›</button></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const PHONE='212603359000';
+const ITEMS=[
+ {id:'promo87',c:'promo',n:'Promo Gourmande',d:'Bowl Chicken Crispy + Twister Chicken + Tacos Crunch Royal mixte + Frites',p:87,img:'promo87.jpg'},
+ {id:'promo90',c:'promo',n:'Offre Week-end',d:'Twister + Bowl crispy + Box poulet + Frites (samedi & dimanche)',p:90,img:'promo90.jpg'},
+ {id:'cfro',c:'chawarma',n:'Chawarma fromage',d:'Poulet, fromage, sauce maison',p:25,img:'shawarma.jpg'},
+ {id:'cmix',c:'chawarma',n:'Chawarma mixte',d:'Le mélange préféré',p:30,img:'shawarma.jpg'},
+ {id:'cxxl',c:'chawarma',n:'Chawarma XXL',d:'La grande portion',p:40,img:'shawarma.jpg'},
+ {id:'cplat',c:'chawarma',n:'Chawarma plat',d:'Servi en assiette',p:45,img:'shawarma.jpg'},
+ {id:'tnug',c:'twister',n:'Twister Nugget',d:'Linda Twister',p:28,img:'bowl.jpg'},
+ {id:'tchk',c:'twister',n:'Twister Chicken',d:'Poulet crispy',p:30,img:'bowl.jpg'},
+ {id:'tcb',c:'twister',n:'Twister Cordon bleu',d:'Cordon bleu croustillant',p:33,img:'bowl.jpg'},
+ {id:'tacos',c:'tacos',n:'Tacos',d:'Gratiné, viande au choix · précisez la taille',p:25,from:1,img:'tacos2.jpg'},
+ {id:'pizza',c:'pizza',n:'Pizza',d:'Petite · Moyenne · Grande · précisez votre pizza',p:20,from:1,img:'salle.jpg'},
+ {id:'burger',c:'burger',n:'Burger',d:'Cheese burger & plus · précisez votre burger',p:25,from:1,img:'tacos.jpg'}
+];
+const cart={};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function render(c='all'){
+ $('#list').innerHTML=ITEMS.filter(i=>i.c!=='promo'&&(c==='all'||i.c===c)).map(i=>`
+ <div class="it"><img src="img/${i.img}" alt="${i.n}" data-zoom loading="lazy"><div class="tx"><b>${i.n}</b><span>${i.d}</span><div class="pr">${i.from?'<small>dès </small>':''}${i.p} DH</div></div>
+ <div class="qty">${cart[i.id]?`<button class="qb min" data-rm="${i.id}">−</button><span class="qn">${cart[i.id]}</span>`:''}<button class="qb plus" data-add="${i.id}">+</button></div></div>`).join('');
+}
+function total(){return Object.entries(cart).reduce((s,[k,q])=>s+ITEMS.find(i=>i.id===k).p*q,0)}
+function count(){return Object.values(cart).reduce((a,b)=>a+b,0)}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1400)}
+function update(){
+ const n=count();$('#bn').textContent=n;$('#bt').textContent=total()+' DH';$('#bar').classList.toggle('on',n>0);$('#waf').classList.toggle('up',n>0);
+ render($('.tab.on').dataset.c);
+ $('#cl').innerHTML=n?Object.entries(cart).map(([k,q])=>{const i=ITEMS.find(x=>x.id===k);return `<div class="ci"><span>${i.n}${i.from?' <small style="color:#999">(dès)</small>':''}</span><span style="display:flex;align-items:center;gap:8px"><button class="qb min" data-rm="${k}">−</button>${q}<button class="qb plus" data-add="${k}">+</button><b style="min-width:58px;text-align:right">${i.p*q} DH</b></span></div>`}).join(''):'<p class="note" style="padding:14px 0">Votre panier est vide.</p>';
+ $('#ct').textContent=total()+' DH';
+ $('#cnote').textContent=Object.keys(cart).some(k=>ITEMS.find(i=>i.id===k).from)?'Le prix final dépend de la taille / viande choisie : nous vous confirmons le total sur WhatsApp.':'';
+}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-add]'),r=e.target.closest('[data-rm]');
+ if(a){const id=a.dataset.add;cart[id]=(cart[id]||0)+1;update();toast('✅ '+ITEMS.find(i=>i.id===id).n+' ajouté');return}
+ if(r){const id=r.dataset.rm;cart[id]--;if(cart[id]<=0)delete cart[id];update();return}
+ const t=e.target.closest('.tab');if(t){$$('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');render(t.dataset.c);return}
+ const z=e.target.closest('[data-zoom],[data-zoomsrc]');if(z){openLB(z);return}
+});
+// sheet
+const open=()=>{$('#sheet').classList.add('on');$('#ov').classList.add('on')},close=()=>{$('#sheet').classList.remove('on');$('#ov').classList.remove('on')};
+$('#bar').onclick=open;$('#ov').onclick=close;$('#cx').onclick=close;
+let mode='Livraison';
+$$('#mode button').forEach(b=>b.onclick=()=>{$$('#mode button').forEach(x=>x.classList.remove('on'));b.classList.add('on');mode=b.dataset.m;$('#fa').style.display=$('#adl').style.display=mode==='Livraison'?'':'none'});
+$('#send').onclick=()=>{
+ if(!count()){toast('Ajoutez au moins un plat');return}
+ if(mode==='Livraison'&&!$('#fa').value.trim()){toast("Ajoutez votre adresse");$('#fa').focus();return}
+ let m=`Salam Linda Food 👋\nNouvelle commande :\n`;
+ for(const [k,q] of Object.entries(cart)){const i=ITEMS.find(x=>x.id===k);m+=`• ${q} × ${i.n}${i.from?' (dès '+i.p+' DH)':''} = ${i.p*q} DH\n`}
+ m+=`Total : ${total()} DH${Object.keys(cart).some(k=>ITEMS.find(i=>i.id===k).from)?' (à confirmer)':''}\nMode : ${mode}\n`;
+ if($('#fn').value.trim())m+=`Nom : ${$('#fn').value.trim()}\n`;
+ if(mode==='Livraison')m+=`Adresse : ${$('#fa').value.trim()}\n`;
+ if($('#fr').value.trim())m+=`Remarque : ${$('#fr').value.trim()}\n`;
+ window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(m),'_blank');
+};
+// lightbox
+let lbList=[],lbI=0;
+function openLB(el){lbList=$$('[data-zoom],[data-zoomsrc]').map(x=>x.dataset.zoomsrc||x.src);const src=el.dataset.zoomsrc||el.src;lbI=Math.max(0,lbList.indexOf(src));showLB();$('#lb').classList.add('on')}
+function showLB(){$('#li').src=lbList[lbI]}
+$('#lx').onclick=()=>$('#lb').classList.remove('on');$('#lb').onclick=e=>{if(e.target.id==='lb')$('#lb').classList.remove('on')};
+$('#lp').onclick=()=>{lbI=(lbI-1+lbList.length)%lbList.length;showLB()};$('#ln').onclick=()=>{lbI=(lbI+1)%lbList.length;showLB()};
+let sx=0;$('#lb').addEventListener('touchstart',e=>sx=e.touches[0].clientX);$('#lb').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50){d<0?$('#ln').click():$('#lp').click()}});
+document.addEventListener('keydown',e=>{if(!$('#lb').classList.contains('on'))return;if(e.key==='Escape')$('#lx').click();if(e.key==='ArrowRight')$('#ln').click();if(e.key==='ArrowLeft')$('#lp').click()});
+// header
+addEventListener('scroll',()=>$('#hd').classList.toggle('s',scrollY>40));
+render();update();
+</script>
+</body>
+</html>
