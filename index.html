@@ -61,6 +61,10 @@ h2{font-weight:900;font-size:27px;padding:34px 0 14px;display:flex;justify-conte
 .hide{display:none!important}
 .full{position:relative;border-radius:20px;overflow:hidden;border:1px solid #333;cursor:zoom-in;margin-top:14px}.full img{width:100%}
 .full em{position:absolute;right:12px;bottom:12px;background:var(--y);color:#111;font-style:normal;font-weight:800;font-size:13px;padding:8px 14px;border-radius:99px}
+.ch{display:flex;justify-content:space-between;align-items:baseline;font-weight:900;font-size:20px;color:var(--y);padding:20px 0 10px}.ch .ar{font-size:16px;color:#aaa}
+.it .ar{text-align:left;font-size:13px}.emo{width:76px;height:76px;border-radius:14px;background:#222;display:flex;align-items:center;justify-content:center;font-size:36px;flex:none}
+.szs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.sz{position:relative;background:#222;border:1px solid #3a3a3a;border-radius:11px;color:#fff;font-family:inherit;padding:6px 2px;cursor:pointer;min-height:46px}
+.sz small{display:block;font-size:11px;color:#bbb}.it .sz b{font-size:13px;color:var(--y);white-space:nowrap}.sz.on{border-color:var(--y);background:#2e2710}.sz i{position:absolute;top:-7px;right:-5px;background:var(--r);font-style:normal;font-weight:800;font-size:11px;min-width:20px;height:20px;line-height:20px;border-radius:99px}
 /* gallery */
 .gal{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gal img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:16px;cursor:zoom-in}
 /* how */
@@ -110,7 +114,7 @@ input,textarea,select{width:100%;margin-top:6px;border:1px solid #e3e3e3;border-
 <body>
 
 <header class="hd" id="hd"><div class="wrap">
- <a href="#top" class="lg"><img src="img/logo.jpg" alt="Logo Linda Food"><div><b>LINDA FOOD</b><small>SNACK</small></div></a>
+ <a href="#top" class="lg"><img src="img/logo.jpg?v=2" alt="Logo Linda Food"><div><b>LINDA FOOD</b><small>SNACK</small></div></a>
  <nav class="nav"><a href="#promos">Promos</a><a href="#menu">Menu</a><a href="#galerie">Galerie</a><a href="#contact">Contact</a></nav>
  <a class="call" href="tel:+212603359000">📞 Appeler</a>
 </div></header>
@@ -131,7 +135,7 @@ input,textarea,select{width:100%;margin-top:6px;border:1px solid #e3e3e3;border-
 <section id="promos">
  <h2>Promos 🔥<small>Les plus demandées</small></h2>
  <div class="promos">
-  <div class="pc"><img src="img/promo87.jpg" alt="Menu Promo Gourmande" data-zoom><div class="bd"><div><b>Promo Gourmande</b><span>Bowl Chicken Crispy + Twister Chicken + Tacos Crunch Royal mixte + Frites</span></div><div class="p">87 DH</div></div><button class="btn br addp" data-add="promo87">+ Ajouter</button></div>
+  <div class="pc"><img src="img/promo87.jpg?v=2" alt="Menu Promo Gourmande" data-zoom><div class="bd"><div><b>Promo Gourmande</b><span>Bowl Chicken Crispy + Twister Chicken + Tacos Crunch Royal mixte + Frites</span></div><div class="p">87 DH</div></div><button class="btn br addp" data-add="promo87">+ Ajouter</button></div>
   <div class="pc"><img src="img/promo90.jpg" alt="Offre week-end" data-zoom><div class="bd"><div><b>Offre Week-end</b><span>Samedi & dimanche : Twister + Bowl crispy + Box poulet + Frites</span></div><div class="p">90 DH</div></div><button class="btn br addp" data-add="promo90">+ Ajouter</button></div>
  </div>
 </section>
@@ -140,24 +144,41 @@ input,textarea,select{width:100%;margin-top:6px;border:1px solid #e3e3e3;border-
  <h2>Notre menu<small>Prix en DH</small></h2>
  <div class="tabs" id="tabs">
   <button class="tab on" data-c="all">Tout</button>
-  <button class="tab" data-c="chawarma">Chawarma</button>
-  <button class="tab" data-c="twister">Linda Twister</button>
   <button class="tab" data-c="tacos">Tacos</button>
   <button class="tab" data-c="pizza">Pizza</button>
   <button class="tab" data-c="burger">Burgers</button>
+  <button class="tab" data-c="chawarma">Chawarma</button>
+  <button class="tab" data-c="twister">Linda Twister</button>
+  <button class="tab" data-c="burrito">Linda Burrito</button>
+  <button class="tab" data-c="box">Chicken Box</button>
+  <button class="tab" data-c="bowl">Bowls</button>
+  <button class="tab" data-c="boca">Boca</button>
+  <button class="tab" data-c="pasticcio">Pasticcio</button>
+  <button class="tab" data-c="plat">Plats</button>
+  <button class="tab" data-c="pates">Pâtes & émincé</button>
+  <button class="tab" data-c="sandwich">Sandwichs</button>
+  <button class="tab" data-c="panini">Panini</button>
+  <button class="tab" data-c="salade">Salades</button>
+  <button class="tab" data-c="frites">Frites</button>
+  <button class="tab" data-c="boisson">Boissons</button>
+  <button class="tab" data-c="menus">Menus Linda</button>
  </div>
- <div class="grid" id="list"></div>
- <div class="full" data-zoomsrc="img/menu_full.png"><img src="img/menu.jpg" alt="Menu complet Linda Food"><em>🔍 Voir le menu complet</em></div>
- <p class="note" style="margin-top:8px;color:#888">Toutes les catégories (pizza, tacos, burgers, panini, sandwichs, plats, salades, boissons…) sont sur le menu complet. Précisez taille et viande dans votre commande.</p>
+ <div id="list"></div>
+ <div class="full" data-zoomsrc="img/menu_full.jpg?v=2"><img src="img/menu.jpg?v=2" alt="Menu complet Linda Food"><em>🔍 Voir le menu complet</em></div>
+ <p class="note" style="margin-top:8px;color:#888">Photos non contractuelles. Touchez une taille ou le bouton + pour ajouter au panier.</p>
 </section>
 
 <section id="galerie">
  <h2>Chez Linda Food<small>Good Food, Good Mood</small></h2>
  <div class="gal">
-  <img src="img/bowl.jpg" alt="Bowl crispy" data-zoom>
-  <img src="img/salle.jpg" alt="Notre salle" data-zoom>
-  <img src="img/shawarma.jpg" alt="Chawarma" data-zoom>
-  <img src="img/tacos2.jpg" alt="Tacos" data-zoom>
+  <img src="img/p_box.jpg" alt="Chicken Box" data-zoom loading="lazy">
+  <img src="img/salle.jpg" alt="Notre salle" data-zoom loading="lazy">
+  <img src="img/p_pizza_poulet.jpg" alt="Pizza" data-zoom loading="lazy">
+  <img src="img/p_boca.jpg" alt="Boca gratinée" data-zoom loading="lazy">
+  <img src="img/p_tacos_grille.jpg" alt="Tacos" data-zoom loading="lazy">
+  <img src="img/p_pakito.jpg" alt="Pakito" data-zoom loading="lazy">
+  <img src="img/p_tacos_gratine.jpg" alt="Tacos gratinés" data-zoom loading="lazy">
+  <img src="img/shawarma.jpg" alt="Chawarma" data-zoom loading="lazy">
  </div>
 </section>
 
@@ -184,7 +205,7 @@ input,textarea,select{width:100%;margin-top:6px;border:1px solid #e3e3e3;border-
  </div>
 </section>
 
-<footer class="ft"><img src="img/logo.jpg" alt="Linda Food">Linda Food · Snack & Restauration · Skhirat<br>© 2026 · Site réalisé par <a href="https://wa.me/212717712369?text=Salam%20AYS%2C%20bghit%20site%20b7al%20Linda%20Food" target="_blank" rel="noopener">AYS · Digital Services</a></footer>
+<footer class="ft"><img src="img/logo.jpg?v=2" alt="Linda Food">Linda Food · Snack & Restauration · Skhirat<br>© 2026 · Site réalisé par <a href="https://wa.me/212717712369?text=Salam%20AYS%2C%20bghit%20site%20b7al%20Linda%20Food" target="_blank" rel="noopener">AYS · Digital Services</a></footer>
 
 <a class="wa-float" id="waf" href="https://wa.me/212603359000" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.2-.6-.4zM12 2a10 10 0 0 0-8.6 15l-1.4 5 5.2-1.4A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg></a>
 
@@ -195,12 +216,11 @@ input,textarea,select{width:100%;margin-top:6px;border:1px solid #e3e3e3;border-
  <h3>🛒 Ma commande <button class="x" id="cx">✕</button></h3>
  <div id="cl"></div>
  <div class="tot"><span>Total</span><span id="ct">0 DH</span></div>
- <p class="note" id="cnote"></p>
  <label>Mode</label>
  <div class="seg" id="mode"><button class="on" data-m="Livraison">🛵 Livraison</button><button data-m="À emporter">🥡 À emporter</button></div>
  <label>Votre prénom</label><input id="fn" placeholder="Ex. Yassine" autocomplete="given-name">
  <label id="adl">Adresse de livraison</label><input id="fa" placeholder="Quartier, rue, repère…" autocomplete="street-address">
- <label>Remarque</label><textarea id="fr" rows="2" placeholder="Sans oignon, sauce algérienne, taille de la pizza…"></textarea>
+ <label>Remarque</label><textarea id="fr" rows="2" placeholder="Sans oignon, sauce algérienne, cuisson…"></textarea>
  <button class="btn bg" id="send">Envoyer la commande sur WhatsApp</button>
  <p class="note" style="text-align:center;margin-top:10px">Vous serez redirigé vers WhatsApp avec votre commande déjà écrite.</p>
 </div>
@@ -213,39 +233,152 @@ const PHONE='212603359000';
 const ITEMS=[
  {id:'promo87',c:'promo',n:'Promo Gourmande',d:'Bowl Chicken Crispy + Twister Chicken + Tacos Crunch Royal mixte + Frites',p:87,img:'promo87.jpg'},
  {id:'promo90',c:'promo',n:'Offre Week-end',d:'Twister + Bowl crispy + Box poulet + Frites (samedi & dimanche)',p:90,img:'promo90.jpg'},
- {id:'cfro',c:'chawarma',n:'Chawarma fromage',d:'Poulet, fromage, sauce maison',p:25,img:'shawarma.jpg'},
- {id:'cmix',c:'chawarma',n:'Chawarma mixte',d:'Le mélange préféré',p:30,img:'shawarma.jpg'},
- {id:'cxxl',c:'chawarma',n:'Chawarma XXL',d:'La grande portion',p:40,img:'shawarma.jpg'},
- {id:'cplat',c:'chawarma',n:'Chawarma plat',d:'Servi en assiette',p:45,img:'shawarma.jpg'},
- {id:'tnug',c:'twister',n:'Twister Nugget',d:'Linda Twister',p:28,img:'bowl.jpg'},
- {id:'tchk',c:'twister',n:'Twister Chicken',d:'Poulet crispy',p:30,img:'bowl.jpg'},
- {id:'tcb',c:'twister',n:'Twister Cordon bleu',d:'Cordon bleu croustillant',p:33,img:'bowl.jpg'},
- {id:'tacos',c:'tacos',n:'Tacos',d:'Gratiné, viande au choix · précisez la taille',p:25,from:1,img:'tacos2.jpg'},
- {id:'pizza',c:'pizza',n:'Pizza',d:'Petite · Moyenne · Grande · précisez votre pizza',p:20,from:1,img:'salle.jpg'},
- {id:'burger',c:'burger',n:'Burger',d:'Cheese burger & plus · précisez votre burger',p:25,from:1,img:'tacos.jpg'}
+ {"id": "tacos1", "c": "tacos", "n": "Tacos hot-dog", "ar": "هوت دوغ", "p": [25, 35, 45], "img": "p_tacos_saucisse.jpg"},
+ {"id": "tacos2", "c": "tacos", "n": "Tacos kefta poulet", "ar": "كفتة الدجاج", "p": [30, 40, 50], "img": "p_wrap_poulet.jpg"},
+ {"id": "tacos3", "c": "tacos", "n": "Tacos saucisse", "ar": "صوصيص", "p": [30, 43, 55], "img": "p_tacos_saucisse.jpg"},
+ {"id": "tacos4", "c": "tacos", "n": "Tacos chawarma", "ar": "شاورما", "p": [33, 45, 57], "img": "p_wrap_chicken.jpg"},
+ {"id": "tacos5", "c": "tacos", "n": "Tacos kefta viande", "ar": "كفتة لحم", "p": [38, 50, 65], "img": "p_tacos_viande.jpg"},
+ {"id": "tacos6", "c": "tacos", "n": "Tacos nuggets", "ar": "نوكيت", "p": [30, 35, 45], "img": "p_wrap_frites.jpg"},
+ {"id": "tacos7", "c": "tacos", "n": "Tacos chicken", "ar": "شيكن", "p": [33, 43, 55], "img": "p_tacos_chicken.jpg"},
+ {"id": "tacos8", "c": "tacos", "n": "Tacos poulet", "ar": "دجاج", "p": [33, 43, 58], "img": "p_wrap_poulet.jpg"},
+ {"id": "tacos9", "c": "tacos", "n": "Tacos cordon bleu", "ar": "كوردون بلو", "p": [35, 40, 53], "img": "p_tacos_gratine.jpg"},
+ {"id": "tacos10", "c": "tacos", "n": "Tacos mixte", "ar": "ميكس", "p": [38, 50, 65], "img": "p_burrito_viande.jpg"},
+ {"id": "tacos11", "c": "tacos", "n": "Tacos fondue fromage mozzarella", "ar": "فندي فرماج موزاريلا", "p": [40, 45, 55], "img": "p_tacos_gratine.jpg"},
+ {"id": "tacos12", "c": "tacos", "n": "Tacos Crunchy Royal mixte", "ar": "كرنشي رويال ميكس", "p": 35, "img": "p_tacos_grille.jpg"},
+ {"id": "tacos13", "c": "tacos", "n": "Tacos Zorro", "ar": "زورو", "p": 45, "img": "p_tacos_grille.jpg"},
+ {"id": "tacos14", "c": "tacos", "n": "Tacos Extrême", "ar": "إكستريم", "p": 100, "img": "p_tacos_grille.jpg"},
+ {"id": "pizza1", "c": "pizza", "n": "Pizza margherita", "ar": "مارغريتا", "p": [20, 35, 45], "img": "p_pizza_fromage.jpg"},
+ {"id": "pizza2", "c": "pizza", "n": "Pizza hot-dog", "ar": "هوت دوغ", "p": [22, 37, 45], "img": "p_pizza_charcuterie.jpg"},
+ {"id": "pizza3", "c": "pizza", "n": "Pizza légumes", "ar": "خضر", "p": [25, 37, 45], "img": "p_pizza_fromage.jpg"},
+ {"id": "pizza4", "c": "pizza", "n": "Pizza kefta poulet", "ar": "كفتة الدجاج", "p": [23, 37, 50], "img": "p_pizza_poulet.jpg"},
+ {"id": "pizza5", "c": "pizza", "n": "Pizza poulet", "ar": "دجاج", "p": [25, 38, 55], "img": "p_pizza_poulet.jpg"},
+ {"id": "pizza6", "c": "pizza", "n": "Pizza thon", "ar": "طون", "p": [25, 38, 60], "img": "p_pizza_poulet.jpg"},
+ {"id": "pizza7", "c": "pizza", "n": "Pizza charcuterie", "ar": "شاركوتري", "p": [25, 37, 49], "img": "p_pizza_charcuterie.jpg"},
+ {"id": "pizza8", "c": "pizza", "n": "Pizza Milano", "ar": "ميلانو", "p": [28, 38, 50], "img": "p_pizza_charcuterie.jpg"},
+ {"id": "pizza9", "c": "pizza", "n": "Pizza 4 fromages", "ar": "4 فرماج", "p": [30, 37, 48], "img": "p_pizza_fromage.jpg"},
+ {"id": "pizza10", "c": "pizza", "n": "Pizza 4 saisons", "ar": "4 فصول", "p": [35, 40, 60], "img": "p_pizza_poulet.jpg"},
+ {"id": "pizza11", "c": "pizza", "n": "Pizza mixte", "ar": "ميكس", "p": [35, 40, 60], "img": "p_pizza_viande.jpg"},
+ {"id": "pizza12", "c": "pizza", "n": "Pizza fruits de mer", "ar": "فواكه البحر", "p": [38, 47, 65], "img": "p_pizza_fromage.jpg"},
+ {"id": "pizza13", "c": "pizza", "n": "Pizza kefta viande", "ar": "كفتة لحم", "p": [28, 40, 60], "img": "p_pizza_viande.jpg"},
+ {"id": "pizza14", "c": "pizza", "n": "Calzone", "ar": "كالزون", "p": 35, "img": "p_pakito.jpg"},
+ {"id": "pizza15", "c": "pizza", "n": "Pakito", "ar": "بكيطو", "p": 35, "img": "p_pakito.jpg"},
+ {"id": "burger1", "c": "burger", "n": "Cheese burger", "ar": "تشيز بركر", "p": 25, "img": "p_burger.jpg"},
+ {"id": "burger2", "c": "burger", "n": "Chicken burger", "ar": "شيكن بركر", "p": 28, "img": "p_burger_chicken.jpg"},
+ {"id": "burger3", "c": "burger", "n": "Burger Royal", "ar": "رويال", "p": 35, "img": "p_burger.jpg"},
+ {"id": "burger4", "c": "burger", "n": "Burger Linda Food", "ar": "ليندا فود", "p": 45, "img": "p_burger.jpg"},
+ {"id": "burger5", "c": "burger", "n": "Burger Spécial", "ar": "سبيسيال", "p": 45, "img": "p_burger.jpg"},
+ {"id": "chawarma1", "c": "chawarma", "n": "Chawarma fromage", "ar": "شاورما فرماج", "p": 25, "img": "p_chawarma.jpg"},
+ {"id": "chawarma2", "c": "chawarma", "n": "Chawarma mixte", "ar": "شاورما ميكس", "p": 30, "img": "p_chawarma.jpg"},
+ {"id": "chawarma3", "c": "chawarma", "n": "Chawarma XXL", "ar": "شاورما XXL", "p": 40, "img": "p_chawarma.jpg"},
+ {"id": "chawarma4", "c": "chawarma", "n": "Chawarma plat", "ar": "طبق شاورما", "p": 45, "img": "p_chawarma.jpg"},
+ {"id": "twister1", "c": "twister", "n": "Twister nuggets", "ar": "نوكيت", "p": 28, "img": "p_wrap_frites.jpg"},
+ {"id": "twister2", "c": "twister", "n": "Twister chicken", "ar": "شيكن", "p": 30, "img": "p_wrap_chicken.jpg"},
+ {"id": "twister3", "c": "twister", "n": "Twister cordon bleu", "ar": "كوردون بلو", "p": 33, "img": "p_tacos_chicken.jpg"},
+ {"id": "burrito1", "c": "burrito", "n": "Burrito poulet", "ar": "دجاج", "p": 28, "img": "p_wrap_poulet.jpg"},
+ {"id": "burrito2", "c": "burrito", "n": "Burrito kefta poulet", "ar": "كفتة دجاج", "p": 28, "img": "p_wrap_frites.jpg"},
+ {"id": "burrito3", "c": "burrito", "n": "Burrito saucisse", "ar": "صوصيص", "p": 28, "img": "p_burrito_viande.jpg"},
+ {"id": "burrito4", "c": "burrito", "n": "Burrito nuggets", "ar": "نوكيت", "p": 28, "img": "p_wrap_frites.jpg"},
+ {"id": "burrito5", "c": "burrito", "n": "Burrito chicken", "ar": "شيكن", "p": 30, "img": "p_wrap_chicken.jpg"},
+ {"id": "burrito6", "c": "burrito", "n": "Burrito kefta viande", "ar": "كفتة لحم", "p": 33, "img": "p_burrito_viande.jpg"},
+ {"id": "burrito7", "c": "burrito", "n": "Linda Food Twister", "ar": "ليندا فود تويستر", "p": 38, "img": "p_tacos_chicken.jpg"},
+ {"id": "box1", "c": "box", "n": "Chicken Box", "ar": "بوكس", "p": 38, "img": "p_box.jpg"},
+ {"id": "box2", "c": "box", "n": "Box mixte", "ar": "بوكس ميكس", "p": 45, "img": "p_box.jpg"},
+ {"id": "box3", "c": "box", "n": "Box Linda Food", "ar": "بوكس ليندا فود", "p": 55, "img": "p_box.jpg"},
+ {"id": "bowl1", "c": "bowl", "n": "Bowl nuggets", "ar": "نوكيت", "p": 33, "img": "p_bowl.jpg"},
+ {"id": "bowl2", "c": "bowl", "n": "Bowl cordon bleu", "ar": "كوردون بلو", "p": 35, "img": "p_bowl.jpg"},
+ {"id": "bowl3", "c": "bowl", "n": "Bowl chicken", "ar": "شيكن", "p": 38, "img": "p_bowl.jpg"},
+ {"id": "bowl4", "c": "bowl", "n": "Bowl kefta viande", "ar": "كفتة اللحم", "p": 45, "img": "p_bowl.jpg"},
+ {"id": "bowl5", "c": "bowl", "n": "Bowl saucisse viande", "ar": "صوصيص لحم", "p": 45, "img": "p_bowl.jpg"},
+ {"id": "bowl6", "c": "bowl", "n": "Bowl mixte", "ar": "ميكس", "p": 55, "img": "p_bowl.jpg"},
+ {"id": "boca1", "c": "boca", "n": "Boca Spicy", "ar": "سبايسي", "p": 28, "img": "p_boca.jpg"},
+ {"id": "boca2", "c": "boca", "n": "Boca classique", "ar": "كلاسيك", "p": 28, "img": "p_boca.jpg"},
+ {"id": "boca3", "c": "boca", "n": "Boca kefta viande", "ar": "كفتة لحم", "p": 28, "img": "p_boca.jpg"},
+ {"id": "boca4", "c": "boca", "n": "Boca Original", "ar": "أوريجينال", "p": 33, "img": "p_boca.jpg"},
+ {"id": "boca5", "c": "boca", "n": "Boca steak viande", "ar": "ستيك لحم", "p": 38, "img": "p_boca.jpg"},
+ {"id": "pasticcio1", "c": "pasticcio", "n": "Pasticcio hot-dog", "ar": "هوت دوغ", "p": 28, "img": "p_pasticcio.jpg"},
+ {"id": "pasticcio2", "c": "pasticcio", "n": "Pasticcio kefta poulet", "ar": "كفتة دجاج", "p": 30, "img": "p_pasticcio.jpg"},
+ {"id": "pasticcio3", "c": "pasticcio", "n": "Pasticcio saucisse", "ar": "صوصيص", "p": 30, "img": "p_pasticcio.jpg"},
+ {"id": "pasticcio4", "c": "pasticcio", "n": "Pasticcio jambon", "ar": "جومبون", "p": 33, "img": "p_pasticcio.jpg"},
+ {"id": "pasticcio5", "c": "pasticcio", "n": "Pasticcio chicken", "ar": "شيكن", "p": 35, "img": "p_pasticcio.jpg"},
+ {"id": "pasticcio6", "c": "pasticcio", "n": "Pasticcio chawarma", "ar": "شاورما", "p": 35, "img": "p_pasticcio.jpg"},
+ {"id": "pasticcio7", "c": "pasticcio", "n": "Pasticcio mexicain", "ar": "مكسيكان", "p": 40, "img": "p_pasticcio.jpg"},
+ {"id": "pasticcio8", "c": "pasticcio", "n": "Pasticcio kefta viande", "ar": "كفتة اللحم", "p": 40, "img": "p_pasticcio.jpg"},
+ {"id": "plat1", "c": "plat", "n": "Plat kefta poulet", "ar": "كفتة دجاج", "p": 35, "img": "p_plat.jpg"},
+ {"id": "plat2", "c": "plat", "n": "Plat poulet", "ar": "دجاج", "p": 38, "img": "p_plat.jpg"},
+ {"id": "plat3", "c": "plat", "n": "Plat chicken", "ar": "شيكن", "p": 38, "img": "p_plat.jpg"},
+ {"id": "plat4", "c": "plat", "n": "Plat kefta viande", "ar": "كفتة لحم", "p": 45, "img": "p_plat.jpg"},
+ {"id": "plat5", "c": "plat", "n": "Plat mixte", "ar": "ميكس", "p": 55, "img": "p_plat.jpg"},
+ {"id": "pates1", "c": "pates", "n": "Penne bolognaise", "ar": "بيني بولونيز", "p": 35, "img": "p_pates.jpg"},
+ {"id": "pates2", "c": "pates", "n": "Penne carbonara", "ar": "بيني كاربونارا", "p": 38, "img": "p_pates.jpg"},
+ {"id": "pates3", "c": "pates", "n": "Penne fruits de mer", "ar": "بيني فواكه البحر", "p": 45, "img": "p_pates.jpg"},
+ {"id": "pates4", "c": "pates", "n": "Émincé de poulet", "ar": "إيمانسي دجاج", "p": 40, "img": "p_plat.jpg"},
+ {"id": "sandwich1", "c": "sandwich", "n": "Sandwich omelette", "ar": "أومليط", "p": 13, "img": "p_sandwich.jpg"},
+ {"id": "sandwich2", "c": "sandwich", "n": "Sandwich thon fromage", "ar": "طون فرماج", "p": 15, "img": "p_sandwich.jpg"},
+ {"id": "sandwich3", "c": "sandwich", "n": "Sandwich hot-dog fromage", "ar": "هوت دوغ فرماج", "p": 17, "img": "p_sandwich.jpg"},
+ {"id": "sandwich4", "c": "sandwich", "n": "Sandwich kefta poulet", "ar": "كفتة دجاج", "p": 18, "img": "p_sandwich.jpg"},
+ {"id": "sandwich5", "c": "sandwich", "n": "Sandwich saucisse", "ar": "صوصيص", "p": 18, "img": "p_sandwich.jpg"},
+ {"id": "sandwich6", "c": "sandwich", "n": "Sandwich poulet", "ar": "دجاج", "p": 18, "img": "p_sandwich.jpg"},
+ {"id": "sandwich7", "c": "sandwich", "n": "Sandwich kefta viande", "ar": "كفتة لحم", "p": 25, "img": "p_sandwich.jpg"},
+ {"id": "sandwich8", "c": "sandwich", "n": "Sandwich mixte", "ar": "ميكس", "p": 28, "img": "p_sandwich.jpg"},
+ {"id": "panini1", "c": "panini", "n": "Panini hot-dog", "ar": "هوت دوغ", "p": 18, "img": "p_sandwich.jpg"},
+ {"id": "panini2", "c": "panini", "n": "Panini kefta poulet", "ar": "كفتة دجاج", "p": 20, "img": "p_sandwich.jpg"},
+ {"id": "panini3", "c": "panini", "n": "Panini poulet", "ar": "دجاج", "p": 20, "img": "p_sandwich.jpg"},
+ {"id": "panini4", "c": "panini", "n": "Panini saucisse", "ar": "صوصيص", "p": 20, "img": "p_sandwich.jpg"},
+ {"id": "panini5", "c": "panini", "n": "Panini kefta viande", "ar": "كفتة لحم", "p": 27, "img": "p_sandwich.jpg"},
+ {"id": "panini6", "c": "panini", "n": "Panini mixte", "ar": "ميكس", "p": 29, "img": "p_sandwich.jpg"},
+ {"id": "salade1", "c": "salade", "n": "Salade niçoise", "ar": "نيسواز", "p": 20, "img": "🥗"},
+ {"id": "salade2", "c": "salade", "n": "Salade pâtes fromage", "ar": "ليباط فرماج", "p": 22, "img": "🥗"},
+ {"id": "salade3", "c": "salade", "n": "Salade du chef", "ar": "شاف", "p": 28, "img": "🥗"},
+ {"id": "salade4", "c": "salade", "n": "Salade Linda Food", "ar": "ليندا فود", "p": 33, "img": "🥗"},
+ {"id": "frites1", "c": "frites", "n": "Frites", "ar": "فريت", "p": 7, "img": "p_frites.jpg"},
+ {"id": "frites2", "c": "frites", "n": "Frites barbecue", "ar": "فريت باربيكيو", "p": 13, "img": "p_frites.jpg"},
+ {"id": "frites3", "c": "frites", "n": "Frites fromage", "ar": "فريت فرماج", "p": 15, "img": "p_frites.jpg"},
+ {"id": "boisson1", "c": "boisson", "n": "Jus de citron", "ar": "الحامض", "p": 8, "img": "🍋"},
+ {"id": "boisson2", "c": "boisson", "n": "Jus d'orange", "ar": "الليمون", "p": 15, "img": "p_jus.jpg"},
+ {"id": "boisson3", "c": "boisson", "n": "Jus de banane", "ar": "بنان", "p": 15, "img": "🍌"},
+ {"id": "boisson4", "c": "boisson", "n": "Jus de pomme", "ar": "التفاح", "p": 15, "img": "🍏"},
+ {"id": "boisson5", "c": "boisson", "n": "Jus panaché", "ar": "بانشي", "p": 18, "img": "🍹"},
+ {"id": "boisson6", "c": "boisson", "n": "Jus d'avocat", "ar": "لافوكا", "p": 22, "img": "🥑"},
+ {"id": "boisson7", "c": "boisson", "n": "Eau grande", "ar": "ماء كبيرة", "p": 8, "img": "💧"},
+ {"id": "boisson8", "c": "boisson", "n": "Eau petite", "ar": "ماء صغيرة", "p": 5, "img": "💧"},
+ {"id": "boisson9", "c": "boisson", "n": "Oulmès", "ar": "أولماس", "p": 8, "img": "💧"},
+ {"id": "boisson10", "c": "boisson", "n": "Soda", "ar": "مونادا", "p": 5, "img": "🥤"},
+ {"id": "menus1", "c": "menus", "n": "Tacos poulet + jus d'orange", "ar": "طاكوس دجاج و عصير ليمون", "p": 38, "img": "p_wrap_poulet.jpg"},
+ {"id": "menus2", "c": "menus", "n": "Pakito + jus de banane", "ar": "بكيطو و عصير بنان", "p": 40, "img": "p_pakito.jpg"},
+ {"id": "menus3", "c": "menus", "n": "Boca Original + jus panaché", "ar": "بوكا أوريجينال و عصير بانشي", "p": 43, "img": "p_boca.jpg"},
+ {"id": "menus4", "c": "menus", "n": "Pizza mixte + jus d'orange", "ar": "بيتزا ميكس و عصير ليمون", "p": 48, "img": "p_pizza_viande.jpg"}
 ];
+const CATS=[["tacos", "Tacos", "طاكوس"], ["pizza", "Pizza", "بيتزا"], ["burger", "Burgers", "بوركر"], ["chawarma", "Chawarma", "شاورما"], ["twister", "Linda Twister", "ليندا تويستر"], ["burrito", "Linda Burrito", "ليندا بوريطو"], ["box", "Chicken Box", "شيكن بوكس"], ["bowl", "Bowls", "بولز ليندا فود"], ["boca", "Boca", "بوكا"], ["pasticcio", "Pasticcio", "باستيشيو"], ["plat", "Plats", "الأطباق"], ["pates", "Pâtes & émincé", "ليمانسي و ليباط"], ["sandwich", "Sandwichs", "سندويش"], ["panini", "Panini", "بانيني"], ["salade", "Salades", "سلطة"], ["frites", "Frites", "شيزي فرايز"], ["boisson", "Boissons", "العصائر والمشروبات"], ["menus", "Menus Linda", "موني ليندا"]];
+const SZ=["Petit","Moyen","Grand"];
+// clé panier : "id" ou "id|taille"
+const item=k=>ITEMS.find(i=>i.id===k.split("|")[0]);
+const price=k=>{const i=item(k);return Array.isArray(i.p)?i.p[+k.split("|")[1]]:i.p};
+const label=k=>{const i=item(k);return i.n+(Array.isArray(i.p)?" ("+SZ[+k.split("|")[1]]+")":"")};
 const cart={};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-function render(c='all'){
- $('#list').innerHTML=ITEMS.filter(i=>i.c!=='promo'&&(c==='all'||i.c===c)).map(i=>`
- <div class="it"><img src="img/${i.img}" alt="${i.n}" data-zoom loading="lazy"><div class="tx"><b>${i.n}</b><span>${i.d}</span><div class="pr">${i.from?'<small>dès </small>':''}${i.p} DH</div></div>
- <div class="qty">${cart[i.id]?`<button class="qb min" data-rm="${i.id}">−</button><span class="qn">${cart[i.id]}</span>`:''}<button class="qb plus" data-add="${i.id}">+</button></div></div>`).join('');
+const pic=i=>i.img.endsWith('.jpg')?`<img src="img/${i.img}" alt="${i.n}" data-zoom loading="lazy">`:`<div class="emo" aria-hidden="true">${i.img}</div>`;
+function card(i){
+ const many=Array.isArray(i.p);
+ const buy=many?`<div class="szs">${i.p.map((p,k)=>{const q=cart[i.id+'|'+k];return `<button class="sz${q?' on':''}" data-add="${i.id}|${k}" aria-label="Ajouter ${i.n} ${SZ[k]}, ${p} DH">${q?`<i>${q}</i>`:''}<small>${SZ[k]}</small><b>${p} DH</b></button>`}).join('')}</div>`:`<div class="pr">${i.p} DH</div>`;
+ return `<div class="it">${pic(i)}<div class="tx"><b>${i.n}</b><span class="ar" dir="rtl" lang="ar">${i.ar}</span>${buy}</div>${many?'':`<div class="qty">${cart[i.id]?`<button class="qb min" data-rm="${i.id}" aria-label="Retirer">−</button><span class="qn">${cart[i.id]}</span>`:''}<button class="qb plus" data-add="${i.id}" aria-label="Ajouter ${i.n}">+</button></div>`}</div>`;
 }
-function total(){return Object.entries(cart).reduce((s,[k,q])=>s+ITEMS.find(i=>i.id===k).p*q,0)}
+function render(c='all'){
+ $('#list').innerHTML=CATS.filter(x=>c==='all'||x[0]===c).map(([id,t,ar])=>`<h3 class="ch"><span>${t}</span><span class="ar" lang="ar">${ar}</span></h3><div class="grid">${ITEMS.filter(i=>i.c===id).map(card).join('')}</div>`).join('');
+}
+function total(){return Object.entries(cart).reduce((s,[k,q])=>s+price(k)*q,0)}
 function count(){return Object.values(cart).reduce((a,b)=>a+b,0)}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1400)}
 function update(){
  const n=count();$('#bn').textContent=n;$('#bt').textContent=total()+' DH';$('#bar').classList.toggle('on',n>0);$('#waf').classList.toggle('up',n>0);
  render($('.tab.on').dataset.c);
- $('#cl').innerHTML=n?Object.entries(cart).map(([k,q])=>{const i=ITEMS.find(x=>x.id===k);return `<div class="ci"><span>${i.n}${i.from?' <small style="color:#999">(dès)</small>':''}</span><span style="display:flex;align-items:center;gap:8px"><button class="qb min" data-rm="${k}">−</button>${q}<button class="qb plus" data-add="${k}">+</button><b style="min-width:58px;text-align:right">${i.p*q} DH</b></span></div>`}).join(''):'<p class="note" style="padding:14px 0">Votre panier est vide.</p>';
+ $('#cl').innerHTML=n?Object.entries(cart).map(([k,q])=>{return `<div class="ci"><span>${label(k)}</span><span style="display:flex;align-items:center;gap:8px"><button class="qb min" data-rm="${k}">−</button>${q}<button class="qb plus" data-add="${k}">+</button><b style="min-width:58px;text-align:right">${price(k)*q} DH</b></span></div>`}).join(''):'<p class="note" style="padding:14px 0">Votre panier est vide.</p>';
  $('#ct').textContent=total()+' DH';
- $('#cnote').textContent=Object.keys(cart).some(k=>ITEMS.find(i=>i.id===k).from)?'Le prix final dépend de la taille / viande choisie : nous vous confirmons le total sur WhatsApp.':'';
 }
 document.addEventListener('click',e=>{
  const a=e.target.closest('[data-add]'),r=e.target.closest('[data-rm]');
- if(a){const id=a.dataset.add;cart[id]=(cart[id]||0)+1;update();toast('✅ '+ITEMS.find(i=>i.id===id).n+' ajouté');return}
+ if(a){const id=a.dataset.add;cart[id]=(cart[id]||0)+1;update();toast('✅ '+label(id)+' ajouté');return}
  if(r){const id=r.dataset.rm;cart[id]--;if(cart[id]<=0)delete cart[id];update();return}
- const t=e.target.closest('.tab');if(t){$$('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');render(t.dataset.c);return}
+ const t=e.target.closest('.tab');if(t){$$('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');render(t.dataset.c);t.scrollIntoView({block:'nearest',inline:'center'});$('#menu').scrollIntoView();return}
  const z=e.target.closest('[data-zoom],[data-zoomsrc]');if(z){openLB(z);return}
 });
 // sheet
@@ -257,8 +390,8 @@ $('#send').onclick=()=>{
  if(!count()){toast('Ajoutez au moins un plat');return}
  if(mode==='Livraison'&&!$('#fa').value.trim()){toast("Ajoutez votre adresse");$('#fa').focus();return}
  let m=`Salam Linda Food 👋\nNouvelle commande :\n`;
- for(const [k,q] of Object.entries(cart)){const i=ITEMS.find(x=>x.id===k);m+=`• ${q} × ${i.n}${i.from?' (dès '+i.p+' DH)':''} = ${i.p*q} DH\n`}
- m+=`Total : ${total()} DH${Object.keys(cart).some(k=>ITEMS.find(i=>i.id===k).from)?' (à confirmer)':''}\nMode : ${mode}\n`;
+ for(const [k,q] of Object.entries(cart)){m+=`• ${q} × ${label(k)} = ${price(k)*q} DH\n`}
+ m+=`Total : ${total()} DH\nMode : ${mode}\n`;
  if($('#fn').value.trim())m+=`Nom : ${$('#fn').value.trim()}\n`;
  if(mode==='Livraison')m+=`Adresse : ${$('#fa').value.trim()}\n`;
  if($('#fr').value.trim())m+=`Remarque : ${$('#fr').value.trim()}\n`;
