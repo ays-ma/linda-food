@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Linda Food · Snack à Skhirat — Pizza, Tacos, Chawarma · Livraison</title>
 <meta name="description" content="Linda Food, snack à Riyahine, Secteur 2, Skhirat (الرياحين، سكتور 2، الصخيرات) : pizza, tacos, chawarma, twister, burgers. Commandez en ligne et recevez votre commande sur WhatsApp. Livraison rapide.">
+<link rel="canonical" href="https://ays-ma.github.io/linda-food/">
 <meta property="og:title" content="Linda Food · Snack à Skhirat">
 <meta property="og:description" content="Pizza, Tacos, Chawarma · Commande directe sur WhatsApp · Livraison">
 <meta property="og:image" content="https://ays-ma.github.io/linda-food/img/partage.jpg">
@@ -420,8 +421,20 @@ $('#send').onclick=()=>{
  if($('#fn').value.trim())m+=`Nom : ${$('#fn').value.trim()}\n`;
  if(mode==='Livraison')m+=`Adresse : ${$('#fa').value.trim()}\n`;
  if($('#fr').value.trim())m+=`Remarque : ${$('#fr').value.trim()}\n`;
+ stat('commande-whatsapp','Commande envoyée vers WhatsApp');
  window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(m),'_blank');
 };
+// statistiques (GoatCounter) : nombre de clics, sans donnée personnelle
+function stat(p,t){try{window.goatcounter.count({path:p,title:t,event:true})}catch(e){}}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href]');
+ if(a){const h=a.href;
+  if(h.startsWith('tel:'))stat('appel','Clic sur Appeler');
+  else if(h.includes('wa.me/'+PHONE))stat('whatsapp','Clic sur WhatsApp (question)');
+  else if(h.includes('/maps/dir'))stat('itineraire','Clic sur Itinéraire');
+  else if(h.includes('instagram.com'))stat('instagram','Clic sur Instagram')}
+ if(e.target.closest('[data-add]'))stat('ajout-panier','Plat ajouté au panier');
+},true);
 // lightbox
 let lbList=[],lbI=0;
 function openLB(el){lbList=$$('[data-zoom],[data-zoomsrc]').map(x=>x.dataset.zoomsrc||x.src);const src=el.dataset.zoomsrc||el.src;lbI=Math.max(0,lbList.indexOf(src));showLB();$('#lb').classList.add('on')}
@@ -434,5 +447,6 @@ document.addEventListener('keydown',e=>{if(!$('#lb').classList.contains('on'))re
 addEventListener('scroll',()=>{$('#hd').classList.toggle('s',scrollY>40);$('#waf').classList.toggle('off',scrollY<250)});dispatchEvent(new Event('scroll'));
 render();update();
 </script>
+<script data-goatcounter="https://linda-food.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
